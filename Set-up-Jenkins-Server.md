@@ -33,7 +33,10 @@ First create a new Security Group with the following inbound rules:
 * Run 'Build Now'
   * You can then check the 'Console output'
     * Remark: my build currently fails on beershop-api with error:  Fatal error compiling: invalid target release: 11
-    * I'm trying to set the JAVA_HOME environment variable in ec2 instance. When i run mvn -version in my shell, it correctly indicates that java 11 is used, but in the jenkins build it still uses java 8  :(
+    * I'm trying to set the JAVA_HOME environment variable in ec2 instance, by adding file /etc/profile.d/jdk_home.  
+`export JAVA_HOME="my java 11 path"`  
+`export PATH=$JAVA_HOME/bin:$PATH`  
+    * When i run mvn -version in my shell, it correctly indicates that java 11 is used, but in the jenkins build it still uses java 8  :(  
 
 # TODO
 * We should add all the Jenkins configuration and build files  in an S3 bucket and mount the bucket in the instance, so that we don't lose these files when the instance is terminated.
