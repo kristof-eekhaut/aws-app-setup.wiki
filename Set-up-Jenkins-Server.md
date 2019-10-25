@@ -14,6 +14,14 @@ First create a new Security Group with the following inbound rules:
 * Add startup script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
 * Add above created Security Group
 
+# First login
+* To log in to Jenkins, go to:  http://<public-ip-of-ec2-instance>:8080
+** The first time you need to provide the initialAdminPassword
+** To get the initialAdminPassword, SSH into the EC2 instance and run:  cat /var/lib/jenkins/secrets/initialAdminPassword
+** This will print the password and then you can use this to log in to Jenkins
+* Then select the Jenkins plugins you want and install
+* 
+
 # TODO
 * We should add all the Jenkins configuration and build files  in an S3 bucket and mount the bucket in the instance, so that we don't lose these files when the instance is terminated.
 ** Where are these files located?  
