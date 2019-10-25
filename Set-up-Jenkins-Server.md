@@ -15,11 +15,11 @@ First create a new Security Group with the following inbound rules:
 * Add above created Security Group
 
 # First login
-* To log in to Jenkins, go to:  http://<public-ip-of-ec2-instance>:8080
-** The first time you need to provide the initialAdminPassword
-** To get the initialAdminPassword, SSH into the EC2 instance and run:  cat /var/lib/jenkins/secrets/initialAdminPassword
-** This will print the password and then you can use this to log in to Jenkins
-* Then select the Jenkins plugins you want and install
+* To log in to Jenkins, go to:  http://<public-ip-of-ec2-instance>:8080  
+  * The first time you need to provide the initialAdminPassword  
+  * To get the initialAdminPassword, SSH into the EC2 instance and run:  cat /var/lib/jenkins/secrets/initialAdminPassword  
+  * This will print the password and then you can use this to log in to Jenkins  
+* Then select the Jenkins plugins you want and install  
 * 
 
 # TODO
