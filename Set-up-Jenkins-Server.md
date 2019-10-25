@@ -9,6 +9,7 @@ First create a new Security Group with the following inbound rules:
 * Custom TCP port:  8080 from Anywhere
 
 # Create EC2 Instance
+* Image: Amazon Linux 2 AMI
 * Make sure you add a public IP address
 * Add startup script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
 * Add above created Security Group
