@@ -13,3 +13,8 @@ First create a new Security Group with the following inbound rules:
 * Make sure you enable Auto-assign Public IP
 * Add startup script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
 * Add above created Security Group
+
+# TODO
+* We should add all the Jenkins configuration and build files  in an S3 bucket and mount the bucket in the instance, so that we don't lose these files when the instance is terminated.
+** Where are these files located?  
+* When everything is set up correctly, we should create a new image of the instance so that we can easily create a new Jenkins server from that image.
