@@ -10,6 +10,6 @@ First create a new Security Group with the following inbound rules:
 
 # Create EC2 Instance
 * Image: Amazon Linux 2 AMI
-* Make sure you add a public IP address
+* Make sure you enable Auto-assign Public IP
 * Add startup script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
 * Add above created Security Group
