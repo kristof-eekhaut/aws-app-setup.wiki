@@ -21,6 +21,12 @@ First create a new Security Group with the following inbound rules:
   * This will print the password and then you can use this to log in to Jenkins  
 * Then select the Jenkins plugins you want and install  (I at least install the Github plugin)
 
+# Configure Jenkins
+* Add Java 11 JDK:
+  * Go to 'Manage Jenkins' > 'Global Tool Configuration'
+  * Deselect 'Install Automatically'
+  * Set JAVA_HOME: /usr/lib/jvm/java-11-amazon-corretto.x86_64
+
 # Test build with Jenkins
 * Add 'New item'
 * Add 'Freestyle Project'
@@ -32,13 +38,8 @@ First create a new Security Group with the following inbound rules:
   * Save
 * Run 'Build Now'
   * You can then check the 'Console output'
-    * Remark: my build currently fails on beershop-api with error:  Fatal error compiling: invalid target release: 11
-    * I'm trying to set the JAVA_HOME environment variable in ec2 instance, by adding file /etc/profile.d/jdk_home.sh  
-`export JAVA_HOME="my java 11 path"`  
-`export PATH=$JAVA_HOME/bin:$PATH`  
-    * When i run mvn -version in my shell, it correctly indicates that java 11 is used, but in the jenkins build it still uses java 8  :(  
 
 # TODO
 * We should add all the Jenkins configuration and build files  in an S3 bucket and mount the bucket in the instance, so that we don't lose these files when the instance is terminated.
-** Where are these files located?  
+  * Where are these files located?  
 * When everything is set up correctly, we should create a new image of the instance so that we can easily create a new Jenkins server from that image.
