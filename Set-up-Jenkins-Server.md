@@ -54,19 +54,19 @@ Create a new Security Group for the agent node in the Jenkins VPC with the follo
 
 ## Add SSH authentication keys
 * SSH into the master node   
-  * Create an RSA key pair for ec2-user:
+  * Create an RSA key pair for ec2-user:  
     `cd ~/.ssh`  
     `ssh-keygen -t rsa`  
-    `cat ~/.ssh/id_rsa.pub`
+    `cat ~/.ssh/id_rsa.pub`  
   * Copy the output for id_rsa.pub
 * SSH into the agent node
   * Append the data from id_rsa.put (copied from the master node) in ~/.ssh/authorized_keys
 * Back to the master node:
   * Check that the connection works:  ssh ec2-user@10.0.0.11
     * If you can log in to the agent from the master, it works!
-  * Copy the known_hosts file to /var/lib/jenkins/.ssh/   (Not sure why we have to do this. Is there a better way to configure this?)
-     `mkdir /var/lib/jenkins/.ssh`
-     `cp /home/ec2-user/.ssh/known_hosts /var/lib/jenkins/.ssh/`
+  * Copy the known_hosts file to /var/lib/jenkins/.ssh/   (Not sure why we have to do this. Is there a better way to configure this?)  
+     `mkdir /var/lib/jenkins/.ssh`  
+     `cp /home/ec2-user/.ssh/known_hosts /var/lib/jenkins/.ssh/`  
 
 # Configure Jenkins
 * Add Java 11 JDK:
