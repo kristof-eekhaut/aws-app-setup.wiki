@@ -4,10 +4,10 @@
 
 # Create VPC for Jenkins
 * IPv4 CIDR block:  10.0.0.0/16
-
-## Create subnet
-* Select Jenkins VPC
-* IPv4 CIDR block:  10.0.0.0/24
+* Create subnet in Jenkins VPC
+  * IPv4 CIDR block:  10.0.0.0/24
+* Create Internet Gateway
+  * Attach Gateway to Jenkins VPC
 
 # Create Jenkins Master
 ## Create Security Group  
