@@ -24,22 +24,39 @@ First create a new Security Group for the master node in the Jenkins VPC with th
   * Make sure you enable Auto-assign Public IP
   * Under Network Interface set Private IP for eth0 to:  10.0.0.10
   * Add bootstrap script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
-* Add above created Security Group
+* Add Security Group for Jenkins Master Node
 * Create instance
 * Progress of the bootstrap script is logged in: /var/log/cloud-init-output.log   
 
 ## First login
-* To log in to Jenkins, go to:  http://<public-ip-of-ec2-instance>:8080  
+* To log in to Jenkins, go to:  http://&lt;public-ip-of-ec2-instance&gt;:8080  
   * The first time you need to provide the initialAdminPassword  
   * To get the initialAdminPassword, SSH into the EC2 instance and run:  cat /var/lib/jenkins/secrets/initialAdminPassword  
   * This will print the password and then you can use this to log in to Jenkins  
-* Then select the Jenkins plugins you want and install  (I at least install the Github plugin)
+* Then select the Jenkins plugins you want and install
+  * Select Github plugin
+  * Make sure SSH Slaves (under Distributed Builds) is selected
+
+# Create Jenkins Agent Node
+## Create Security Group  
+Create a new Security Group for the agent node in the Jenkins VPC with the following inbound rules:
+* SSH (22) from own IP
+* SSH (22) from 10.0.0.0/24  (the Jenkins subnet)
+
+## Create EC2 Instance
+* Image: Amazon Linux 2 AMI
+* When configuring instance details (Step 3)
+  * Make sure you enable Auto-assign Public IP
+  * Under Network Interface set Private IP for eth0 to:  10.0.0.11
+  * Add bootstrap script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_agent.sh
+* Add Security Group for Jenkins Agent
+* Create instance
 
 # Configure Jenkins
 * Add Java 11 JDK:
   * Go to 'Manage Jenkins' > 'Global Tool Configuration'
   * Deselect 'Install Automatically'
-  * Set JAVA_HOME: /usr/lib/jvm/java-11-amazon-corretto.x86_64
+  * Set JAVA_HOME: /usr/lib/jvm/java-11-amazon-corretto.x86_64  (we will install the jvm on the agent later)
 
 # Test build with Jenkins
 * Add 'New item'
