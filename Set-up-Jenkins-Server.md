@@ -1,20 +1,28 @@
 # Reference Documentation  
 * https://d1.awsstatic.com/Projects/P5505030/aws-project_Jenkins-build-server.pdf  
-* https://d0.awsstatic.com/whitepapers/DevOps/Jenkins_on_AWS.pdf  
+* https://d0.awsstatic.com/whitepapers/DevOps/Jenkins_on_AWS.pdf 
 
-# Create Security Group  
+# Create VPC for Jenkins
+* IPv4 CIDR block:  10.0.0.0/16
+
+## Create subnet
+* Select Jenkins VPC
+* IPv4 CIDR block:  10.0.0.0/24
+
+# Create Jenkins Master
+## Create Security Group  
 First create a new Security Group with the following inbound rules:
 * SSH (22) from own IP
 * HTTP (80) from Anywhere
 * Custom TCP port:  8080 from Anywhere
 
-# Create EC2 Instance
+## Create EC2 Instance
 * Image: Amazon Linux 2 AMI
 * Make sure you enable Auto-assign Public IP
 * Add startup script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
 * Add above created Security Group
 
-# First login
+## First login
 * To log in to Jenkins, go to:  http://<public-ip-of-ec2-instance>:8080  
   * The first time you need to provide the initialAdminPassword  
   * To get the initialAdminPassword, SSH into the EC2 instance and run:  cat /var/lib/jenkins/secrets/initialAdminPassword  
