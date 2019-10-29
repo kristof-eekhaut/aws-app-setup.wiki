@@ -8,6 +8,8 @@
   * IPv4 CIDR block:  10.0.0.0/24
 * Create Internet Gateway
   * Attach Gateway to Jenkins VPC
+* Edit Route Table for Jenkins VPC
+  * Add route to Destination 0.0.0.0/0 and Target the new Internet Gateway
 
 # Create Jenkins Master
 ## Create Security Group  
