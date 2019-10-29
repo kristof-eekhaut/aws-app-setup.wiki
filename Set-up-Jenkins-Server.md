@@ -68,8 +68,26 @@ Create a new Security Group for the agent node in the Jenkins VPC with the follo
 # Configure Jenkins
 * Add Java 11 JDK:
   * Go to 'Manage Jenkins' > 'Global Tool Configuration'
+  * Select 'Add JDK'
   * Deselect 'Install Automatically'
-  * Set JAVA_HOME: /usr/lib/jvm/java-11-amazon-corretto.x86_64  (we will install the jvm on the agent later)
+  * Set JAVA_HOME: /usr/lib/jvm/java-11-amazon-corretto.x86_64  (this is a jvm installed on the agent)
+* Disable build executors on Master Node
+  * Go to 'Manage Jenkins' > 'Manage Nodes'
+  * Click the dropdown next to Master > 'Configure'
+  * Set # of executors to 0
+* Add Build Agent
+  * Go to 'Manage Jenkins' > 'Manage Nodes' > 'New Node'
+  * Give the node a name and select Permanent Agent
+  * Complete configuration:
+    * Remote Root Directory: /home/ec2-user/jenkins
+    * Launch Method: Launch slave agents on Unix
+machines via SSH 
+      * Host: 10.0.0.11
+      * Add new credentials
+        * Kind: SSH Username with private key
+        * Username: ec2-user
+        * For Private Key select Enter directly and copy the content of ~/.ssh/id_rsa from the Jenkins Master node
+  * After saving, click the Agent in the 'Nodes' menu and then click 'Launch Agent'
 
 # Test build with Jenkins
 * Add 'New item'
