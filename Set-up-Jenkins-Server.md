@@ -91,6 +91,7 @@ machines via SSH
         * Username: ec2-user
         * For Private Key select Enter directly and copy the content of ~/.ssh/id_rsa from the Jenkins Master node
   * After saving, click the Agent in the 'Nodes' menu and then click 'Launch Agent'
+  * Now remove the RSA key files (id_rsa and id_rsa.pub) on the Master node
 
 # Test build with Jenkins
 * Add 'New item'
