@@ -11,18 +11,22 @@
 * Edit Route Table for Jenkins VPC
   * Add route to Destination 0.0.0.0/0 and Target the new Internet Gateway
 
-# Create Jenkins Master
+# Create Jenkins Master Node
 ## Create Security Group  
-First create a new Security Group with the following inbound rules:
+First create a new Security Group for the master node in the Jenkins VPC with the following inbound rules:
 * SSH (22) from own IP
 * HTTP (80) from Anywhere
 * Custom TCP port:  8080 from Anywhere
 
 ## Create EC2 Instance
 * Image: Amazon Linux 2 AMI
-* Make sure you enable Auto-assign Public IP
-* Add startup script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
+* When configuring instance details (Step 3)
+  * Make sure you enable Auto-assign Public IP
+  * Under Network Interface set Private IP for eth0 to:  10.0.0.10
+  * Add bootstrap script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
 * Add above created Security Group
+* Create instance
+* Progress of the bootstrap script is logged in: /var/log/cloud-init-output.log   
 
 ## First login
 * To log in to Jenkins, go to:  http://<public-ip-of-ec2-instance>:8080  
