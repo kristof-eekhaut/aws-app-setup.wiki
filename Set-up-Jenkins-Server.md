@@ -22,8 +22,8 @@ First create a new Security Group for the master node in the Jenkins VPC with th
 * Image: Amazon Linux 2 AMI
 * When configuring instance details (Step 3)
   * Make sure you enable Auto-assign Public IP
-  * Under Network Interface set Private IP for eth0 to:  10.0.0.10
-  * Add bootstrap script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_host.sh
+  * Under Network Interface set Private IP for eth0 to:  10.0.0.10  
+  * Add bootstrap script:  https://github.com/kristof-eekhaut/aws-app-setup/blob/master/Jenkins_master.sh  
 * Add Security Group for Jenkins Master Node
 * Create instance
 * Progress of the bootstrap script is logged in: /var/log/cloud-init-output.log   
