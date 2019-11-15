@@ -106,6 +106,6 @@ machines via SSH
   * You can then check the 'Console output'
 
 # TODO
-* We should add all the Jenkins configuration and build files  in an S3 bucket and mount the bucket in the instance, so that we don't lose these files when the instance is terminated.
+* We should add all the Jenkins configuration and build files  in EFS and mount it in the instance, so that we don't lose these files when the instance is terminated.
   * Where are these files located?  
 * When everything is set up correctly, we should create a new image of the instance so that we can easily create a new Jenkins server from that image.
